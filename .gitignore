@@ -1,0 +1,99 @@
+# decibel-docket/.gitignore
+# last updated: sometime in april i think. maybe march. doesn't matter.
+
+# --- node ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+.yarn/install-state.gz
+dist/
+build/
+.next/
+out/
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+*.egg
+venv/
+.venv/
+env/
+.Python
+site-packages/
+
+# --- env / secrets (lol yes we learned this the hard way, thanks ramon) ---
+.env
+.env.*
+.env.local
+.env.production
+!.env.example
+
+# --- IMPORTANT — DO NOT REMOVE THIS BLOCK ---
+# the CSV thing. you know which one. the one with actual addresses and
+# complainant names from the 311 import in february. petra almost
+# committed this and i nearly had a heart attack
+# see also: JIRA-1182, the very bad week
+complaints_export*.csv
+real_data/
+311_import/
+*_REAL.csv
+*_prod_dump*
+city_data_raw/
+# también cualquier cosa que termine en _live — aprendimos eso también
+*_live.csv
+*_live.json
+
+# --- os garbage ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# --- editor junk ---
+.vscode/
+# actually keep launch.json, tobias needs it for some reason
+!.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# --- logs ---
+logs/
+*.log
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# --- coverage / test artifacts ---
+coverage/
+.nyc_output/
+htmlcov/
+.pytest_cache/
+.tox/
+
+# --- misc build artifacts ---
+*.tgz
+*.tar.gz
+.cache/
+.parcel-cache/
+.turbo/
+
+# TODO: ask devika if we also need to ignore the audio sample uploads
+# they might be huge, haven't checked since we added the decibel meter endpoint
